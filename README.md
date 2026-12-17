@@ -107,3 +107,11 @@ MIMIC-IV is the designated next clinical-validation environment, requiring a sep
 The repository distributes code, documentation, and reviewed aggregate summaries only. Raw CSV/FHIR, patient extracts, Parquet, DuckDB files, credentials, unrelated personal documents, and private run logs are excluded. Obtain SyntheticMass independently from the [Synthea downloads page](https://synthetichealth.github.io/downloads.html); the exact original download transaction was not recovered.
 
 Cite this software using [CITATION.cff](CITATION.cff), including the release tag and commit used. No DOI or peer-reviewed publication is claimed. Code is released under the [MIT License](LICENSE); upstream datasets and dependencies retain their own terms.
+
+## Check preservation before interpreting counts
+
+Run the preservation tests from the repository root after installation. If a count changes, compare the original description strings, case handling and missing demographic fields before changing a filter. Keep unmatched records visible in the audit. A passing preservation test establishes implementation behavior only.
+
+~~~sh
+python -m unittest discover -s tests -p test_preservation.py -v
+~~~
